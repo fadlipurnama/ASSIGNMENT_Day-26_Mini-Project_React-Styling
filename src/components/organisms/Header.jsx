@@ -41,7 +41,7 @@ function Header() {
         "container sticky top-0 z-50 mx-auto border-b bg-background px-4 py-3",
       )}
     >
-      <div className="flex items-center justify-between">
+      <div className="flex items-center justify-between gap-4">
         <Link to="/">
           <img
             src="/assets/images/logo-lightmode.png"
@@ -54,16 +54,25 @@ function Header() {
             className="hidden w-32 object-contain dark:block"
           />
         </Link>
-        <Button
-          onClick={() => setIsOpen((prev) => !prev)}
-          type="button"
-          variant="ghost"
-          size="icon-lg"
-          className="flex md:hidden"
-        >
-          <Menu className="size-6" />
-        </Button>
-        <NavMenu isOpen={isOpen} setIsOpen={setIsOpen} />
+        <div className="flex min-w-0 items-center gap-3">
+         
+          <Button
+            onClick={() => setIsOpen((prev) => !prev)}
+            type="button"
+            variant="ghost"
+            size="icon-lg"
+            className="flex md:hidden"
+            aria-label={isOpen ? "Close navigation menu" : "Open navigation menu"}
+            aria-expanded={isOpen}
+          >
+            <Menu aria-hidden="true" className="size-6" />
+          </Button>
+          <NavMenu
+            isOpen={isOpen}
+            setIsOpen={setIsOpen}
+          />
+    
+        </div>
       </div>
     </header>
   );
