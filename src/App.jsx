@@ -4,11 +4,20 @@ import NotFoundPage from "./pages/NotFoundPage";
 import CoursesPage from "./pages/CoursesPage";
 import MainLayout from "./layouts/MainLayout";
 import CourseDetailPage from "./pages/CourseDetailPage";
+import AuthLayout from "./layouts/AuthLayout";
+import LoginPage from "./pages/LoginPage";
+import RegisterPage from "./pages/RegisterPage";
+import ScrollToTop from "./components/organisms/ScrollToTop";
 
 function App() {
   return (
     <>
+      <ScrollToTop />
       <Routes>
+        <Route element={<AuthLayout />}>
+          <Route path="/login" element={<LoginPage />} />
+          <Route path="/register" element={<RegisterPage />} />
+        </Route>
         <Route element={<MainLayout />}>
           <Route path="*" element={<NotFoundPage />} />
           <Route path="/" element={<HomePage />} />
