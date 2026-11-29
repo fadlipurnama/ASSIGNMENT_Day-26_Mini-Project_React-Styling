@@ -1,7 +1,12 @@
 import { Button } from "@/components/atoms/button";
 import { cn } from "cn";
 import { X } from "lucide-react";
-import { NavLink } from "react-router-dom";
+import { NavLink, useNavigate } from "react-router-dom";
+import UserProfile from "./UserProfile";
+import { useMutation, useQueryClient } from "@tanstack/react-query";
+import { useState } from "react";
+import { getAuthErrorMessage, logoutWithEmail } from "@/services/auth-service";
+import { CURRENT_PROFILE_QUERY_KEY, useCurrentProfile } from "@/hooks/useCurrentProfile";
 
 export const NAV_LINKS = [
   { label: "Home", href: "/" },
@@ -10,7 +15,37 @@ export const NAV_LINKS = [
   { label: "Contact", href: "/contact" },
 ];
 
-function NavMenu({ isOpen, setIsOpen }) {
+function NavMenu({
+  isOpen,
+  setIsOpen,
+}) {
+  const { data: user, isLoading, isSuccess } = useCurrentProfile();
+
+  const navigate = useNavigate();
+  const queryClient = useQueryClient();
+  const [logoutError, setLogoutError] = useState("");
+  const { mutateAsync: signOut, isPending: isLoggingOut } = useMutation({
+    mutationFn: logoutWithEmail,
+  });
+
+  async function handleLogout() {
+    setLogoutError("");
+
+    try {
+      await signOut();
+      return true;
+    } catch (error) {
+      setLogoutError(
+        getAuthErrorMessage(error, "Unable to sign out. Please try again."),
+      );
+      return false;
+    } finally {
+      await queryClient.invalidateQueries({
+        queryKey: CURRENT_PROFILE_QUERY_KEY,
+      });
+    }
+  }
+
   return (
     <div
       className={cn(
@@ -46,14 +81,28 @@ function NavMenu({ isOpen, setIsOpen }) {
           ))}
         </ul>
       </nav>
-      <Button
-        variant="default"
-        size="lg"
-        type="button"
-        className="w-full md:w-min"
-      >
-        Sign Up
-      </Button>
+      {!isSuccess && (
+        <Button
+          variant="default"
+          size="lg"
+          type="button"
+          className="w-full md:w-min"
+          onClick={() => {
+            setIsOpen(false);
+            navigate("/login");
+          }}
+        >
+          {isLoading ? "Loading ...": "Login"}
+        </Button>
+      )}
+      {isSuccess && user && (
+        <UserProfile
+          user={user}
+          onLogout={handleLogout}
+          isLoggingOut={isLoggingOut}
+          logoutError={logoutError}
+        />
+      )}
     </div>
   );
 }
