@@ -74,9 +74,9 @@ Prasyarat: Node.js dan npm.
 
 1. Clone repository langsung pada branch Assignment Day 30:
 
-   ```bash
- git clone --branch feat/assignment-day30/fetch-api https://github.com/fadlipurnama/ASSIGNMENT_Day-26_Mini-Project_React-Styling.git
-cd ASSIGNMENT_Day-26_Mini-Project_React-Styling
+  ```bash
+  git clone --branch feat/assignment-day30/fetch-api https://github.com/fadlipurnama/ASSIGNMENT_Day-26_Mini-Project_React-Styling.git 
+  cd ASSIGNMENT_Day-26_Mini-Project_React-Styling
    ```
 
    Jika repository sudah pernah di-clone, ambil dan pindah ke branch Assignment Day 30:
