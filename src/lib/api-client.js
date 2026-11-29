@@ -8,3 +8,4 @@ const baseURL = configuredBaseUrl
 export const apiClient = axios.create({
   baseURL,
 });
+
