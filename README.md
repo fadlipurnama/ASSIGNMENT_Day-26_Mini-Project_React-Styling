@@ -119,18 +119,103 @@ npm run preview
 ## Struktur Project
 
 ```text
-src/
-├── components/
-│   ├── atoms/
-│   ├── molecules/
-│   └── organisms/
-├── hooks/       # Custom hooks dan query data
-├── layouts/     # Layout utama dan autentikasi
-├── lib/         # API client, schema validasi, dan utility
-├── pages/       # Halaman aplikasi
-├── services/    # Integrasi endpoint API
-├── App.jsx      # Routing
-└── main.jsx     # Entry point dan provider aplikasi
+.
+├── public/
+│   ├── assets/images/
+│   │   ├── benefits.png              # Ilustrasi bagian manfaat
+│   │   ├── hero.png                  # Ilustrasi hero halaman utama
+│   │   ├── logo-darkmode.png         # Logo untuk tampilan gelap
+│   │   └── logo-lightmode.png        # Logo untuk tampilan terang
+│   └── favicon.png                   # Ikon tab browser
+├── src/
+│   ├── components/
+│   │   ├── atoms/                    # Komponen UI dasar yang dapat digunakan ulang
+│   │   │   ├── badge.jsx             # Label/status kecil
+│   │   │   ├── breadcrumb.jsx        # Primitive navigasi breadcrumb
+│   │   │   ├── button.jsx            # Tombol dengan variasi tampilan
+│   │   │   ├── card.jsx              # Primitive card
+│   │   │   ├── dialog.jsx            # Primitive dialog/modal
+│   │   │   ├── dynamic-icon.jsx      # Registry ikon berdasarkan nama
+│   │   │   ├── input.jsx             # Input dasar
+│   │   │   └── pagination.jsx        # Primitive pagination
+│   │   ├── molecules/
+│   │   │   ├── BreadcrumbNav.jsx     # Breadcrumb untuk halaman
+│   │   │   ├── CollectionStatusView.jsx # Loading, error, empty, dan data state
+│   │   │   ├── FormField.jsx         # Label, input, dan pesan validasi
+│   │   │   ├── NavMenu.jsx           # Navigasi utama dan aksi autentikasi
+│   │   │   ├── PasswordInput.jsx     # Input password dengan toggle visibilitas
+│   │   │   ├── UserProfile.jsx       # Profil ringkas dan menu logout
+│   │   │   ├── benefit/
+│   │   │   │   └── BenefitCard.jsx   # Kartu manfaat belajar
+│   │   │   └── course/
+│   │   │       ├── CourseCard.jsx    # Kartu kursus
+│   │   │       ├── CourseCardSkeleton.jsx # Placeholder saat kursus dimuat
+│   │   │       ├── CourseCategoryFilter.jsx # Kontrol filter kategori
+│   │   │       ├── CourseDialog.jsx  # Dialog informasi kursus
+│   │   │       └── CourseSummaryCard.jsx # Ringkasan kursus pada halaman detail
+│   │   └── organisms/
+│   │       ├── AuthForm.jsx          # Form autentikasi bersama
+│   │       ├── Footer.jsx            # Footer aplikasi
+│   │       ├── Header.jsx            # Header dan navigasi aplikasi
+│   │       ├── LoginForm.jsx         # Form login
+│   │       ├── RegisterForm.jsx      # Form registrasi
+│   │       ├── ScrollToTop.jsx       # Reset scroll saat route berubah
+│   │       ├── course-detail/
+│   │       │   ├── CourseCurriculum.jsx # Kurikulum kursus
+│   │       │   ├── CourseDetailError.jsx # Error/not-found detail kursus
+│   │       │   ├── CourseDetailHero.jsx # Hero dan informasi utama kursus
+│   │       │   ├── CourseDetailSkeleton.jsx # Placeholder detail saat loading
+│   │       │   └── CourseReviews.jsx # Ulasan kursus
+│   │       ├── courses-page/
+│   │       │   ├── CourseListSection.jsx # Daftar kursus dan pagination
+│   │       │   └── CoursesBannerSection.jsx # Judul, breadcrumb, search, dan filter
+│   │       └── landing-page/
+│   │           ├── BenefitSection.jsx # Bagian manfaat dari API
+│   │           ├── FeaturedSection.jsx # Bagian kursus unggulan
+│   │           └── HeroSection.jsx   # Hero halaman utama
+│   ├── hooks/
+│   │   ├── useCourseDetail.js        # Query detail kursus
+│   │   ├── useCoursesCatalog.js      # State filter, search, pagination, dan query katalog
+│   │   ├── useCurrentProfile.js      # Query profil pengguna saat ini
+│   │   └── useFeaturedCourses.js     # Query kursus unggulan
+│   ├── layouts/
+│   │   ├── AuthLayout.jsx            # Layout halaman login dan registrasi
+│   │   └── MainLayout.jsx            # Layout utama dengan header dan footer
+│   ├── lib/
+│   │   ├── api-client.js             # Instance Axios
+│   │   ├── auth-schemas.js           # Schema validasi Zod untuk autentikasi
+│   │   ├── formatPrice.js            # Formatter harga kursus
+│   │   └── utils.js                  # Utility bersama
+│   ├── pages/
+│   │   ├── CourseDetailPage.jsx      # Halaman detail kursus
+│   │   ├── CoursesPage.jsx           # Halaman katalog kursus
+│   │   ├── HomePage.jsx              # Halaman utama
+│   │   ├── LoginPage.jsx             # Halaman login dan alur submit
+│   │   ├── NotFoundPage.jsx          # Halaman route tidak ditemukan
+│   │   └── RegisterPage.jsx          # Halaman registrasi dan alur submit
+│   ├── services/
+│   │   ├── auth-service.js           # Request register, login, profil, dan logout
+│   │   └── lms-service.js            # Request data kursus, kategori, dan manfaat
+│   ├── App.jsx                       # Deklarasi route aplikasi
+│   ├── index.css                     # Tailwind dan token/style global
+│   └── main.jsx                      # Entry point React dan konfigurasi provider
+├── context/                          # Dokumen requirement dan referensi project
+│   ├── data_benefits_supabase.md     # Referensi data benefit
+│   ├── data_courses_supabase.md      # Referensi data course
+│   ├── generator-readme-prompt.md    # Prompt referensi pembuatan README
+│   ├── [FWD 13] Mini Project Full Stack Web Development - React.docx # Dokumen requirement
+│   ├── Mini Project Full Stack Web Development - Styling React.docx # Dokumen assignment styling
+│   ├── requirement.md                # Requirement project
+│   └── role_be.md                    # Catatan peran/konteks backend
+├── components.json                   # Konfigurasi komponen UI
+├── eslint.config.js                  # Konfigurasi ESLint
+├── index.html                        # Dokumen HTML utama Vite
+├── jsconfig.json                     # Konfigurasi path alias JavaScript
+├── .gitignore                        # Aturan file yang tidak dilacak Git
+├── README.md                         # Dokumentasi project
+├── package.json                      # Dependency dan script project
+├── package-lock.json                 # Lockfile versi dependency npm
+└── vite.config.js                    # Konfigurasi Vite dan plugin
 ```
 
 ## Repository
@@ -143,4 +228,14 @@ Repository: https://github.com/fadlipurnama/ASSIGNMENT_Day-26_Mini-Project_React
 
 ## Catatan Penggunaan AI
 
-API buatan sendiri dikembangkan menggunakan AI. AI juga digunakan sebagai alat bantu dalam pembuatan dokumentasi serta proses belajar dan eksplorasi implementasi frontend. Penggunaan AI dicatat secara transparan sesuai proses pengerjaan project.
+AI digunakan sebagai pendamping belajar, penelusuran masalah, dan bantuan implementasi kode ketika diminta. Ringkasan aktivitas dalam sesi Copilot CLI ini:
+
+- Pengguna menjelaskan bahwa API backend buatan sendiri dibuat dengan bantuan AI dan telah mendapat persetujuan mentor; API tersebut kemudian digunakan sebagai sumber data aplikasi frontend.
+- Mendiskusikan cara mengonsumsi API, menyimpan konfigurasi base URL, membagi tanggung jawab antara `services` dan `lib`, serta menggunakan penamaan file yang konsisten.
+- Meminta bantuan membangun katalog kursus dengan breadcrumb, filter kategori, pencarian dan pagination dari API, serta menangani loading, error, dan empty state.
+- Meminta review dan pemecahan komponen katalog agar lebih mudah dirawat dengan Atomic Design, termasuk pembuatan halaman detail kursus dan perbaikan import komponen.
+- Mengembangkan alur autentikasi: validasi form, login/register, pengambilan profil, tampilan menu profil, logout, dan status loading/disabled. Sesi juga mencatat investigasi kendala autentikasi dan keputusan penggunaan Bearer token dari `localStorage`.
+- Meminta penjelasan cara mereset posisi scroll saat berpindah route dan membandingkan implementasi dengan dokumen requirement assignment.
+- Meminta pembaruan README untuk menjelaskan API buatan sendiri, dokumentasi Swagger, database Neon, deployment Vercel Free tier, library, fitur tambahan, branch Assignment Day 30, serta langkah menjalankan project pada port `5173`.
+
+Pengguna memberi arahan ruang lingkup, meminta penjelasan atas perubahan, menguji hasil dan melaporkan error untuk ditindaklanjuti. AI membantu sebagian proses analisis, penulisan, dan perubahan kode; karena itu penggunaan AI dicatat secara terbuka dan implementasi tetap perlu dipahami serta dapat dijelaskan oleh pembuat project. Ringkasan ini merujuk pada transkrip sesi `copilot-session-assignment30-5d091f85-8b28-4635-a9ee-a1b8e13c2c5e.md`.
