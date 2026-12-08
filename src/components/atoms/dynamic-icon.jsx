@@ -17,6 +17,9 @@ import {
   Sparkles,
   Users,
   UsersRound,
+  Layers3,
+  Clock3,
+  PlayCircle,
 } from "lucide-react";
 
 export const ICON_REGISTRY = {
@@ -37,6 +40,9 @@ export const ICON_REGISTRY = {
   "laptop-minimal-check-icon": LaptopMinimalCheckIcon,
   "folder-git-2": FolderGit2,
   "graduation-cap": GraduationCap,
+  layers3: Layers3,
+  clock3: Clock3,
+  "play-circle": PlayCircle,
 };
 
 // Opsional: export daftar key-nya kalau mau dipakai di dropdown admin / validasi

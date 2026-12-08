@@ -8,6 +8,7 @@ const FOOTER_LINKS = [
       { label: "Courses", href: "/courses" },
       { label: "Benefits", href: "/benefits" },
       { label: "About", href: "/about" },
+      { label: "Contact", href: "/contact" },
     ],
   },
   {

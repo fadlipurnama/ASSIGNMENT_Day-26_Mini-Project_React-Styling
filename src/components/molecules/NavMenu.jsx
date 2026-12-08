@@ -11,8 +11,8 @@ import { CURRENT_PROFILE_QUERY_KEY, useCurrentProfile } from "@/hooks/useCurrent
 export const NAV_LINKS = [
   { label: "Home", href: "/" },
   { label: "Courses", href: "/courses" },
-  { label: "About", href: "/about" },
-  { label: "Contact", href: "/contact" },
+  // { label: "About", href: "/about" },
+  // { label: "Contact", href: "/contact" },
 ];
 
 function NavMenu({

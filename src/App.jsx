@@ -8,6 +8,8 @@ import AuthLayout from "./layouts/AuthLayout";
 import LoginPage from "./pages/LoginPage";
 import RegisterPage from "./pages/RegisterPage";
 import ScrollToTop from "./components/organisms/ScrollToTop";
+// import AboutPage from "./pages/AboutPage";
+// import ContactPage from "./pages/ContactPage";
 
 function App() {
   return (
@@ -21,6 +23,8 @@ function App() {
         <Route element={<MainLayout />}>
           <Route path="*" element={<NotFoundPage />} />
           <Route path="/" element={<HomePage />} />
+          {/* <Route path="/about" element={<AboutPage />} /> */}
+          {/* <Route path="/contact" element={<ContactPage />} /> */}
           <Route path="/courses" element={<CoursesPage />} />
           <Route path="/courses/:slug" element={<CourseDetailPage />} />
         </Route>
