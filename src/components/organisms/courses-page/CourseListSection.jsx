@@ -56,8 +56,8 @@ function CourseListSection({
       )}
       
       {showPagination && (
-        <Pagination className="flex justify-end">
-          <PaginationContent> 
+        <Pagination className="flex justify-end flex-wrap">
+          <PaginationContent className="flex gap-1 flex-wrap"> 
             <PaginationItem>
               <PaginationPrevious
                 href={`?page=${currentPage - 1}`}
