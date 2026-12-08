@@ -1,4 +1,4 @@
-import { BookOpen, Clock3, Layers3, PlayCircle } from "lucide-react";
+// import { BookOpen, Clock3, Layers3, PlayCircle } from "lucide-react";
 import { Button } from "@/components/atoms/button";
 import {
   Card,
@@ -8,6 +8,7 @@ import {
   CardTitle,
 } from "@/components/atoms/card";
 import { formatPrice } from "@/lib/formatPrice";
+import { DynamicIcon } from "@/components/atoms/dynamic-icon";
 
 function CourseSummaryCard({ course }) {
   const sections = course.curriculum?.sections ?? [];
@@ -18,26 +19,26 @@ function CourseSummaryCard({ course }) {
   );
   const facts = [
     {
-      icon: Layers3,
+      icon: "layers3",
       label: "Sections",
       value: course.curriculum?.totalSections ?? sections.length,
     },
     {
-      icon: BookOpen,
+      icon: "book-open",
       label: "Lessons",
       value: course.curriculum?.totalLessons,
     },
     {
-      icon: Clock3,
+      icon: "clock3",
       label: "Duration",
       value: course.curriculum?.totalDuration,
     },
     {
-      icon: PlayCircle,
+      icon: "play-circle",
       label: "Preview lessons",
       value: previewLessons,
     },
-  ].filter((fact) => fact.value != null);
+  ].filter((fact) => fact.value !== null);
 
   return (
     <Card className="border shadow-sm">
@@ -50,13 +51,13 @@ function CourseSummaryCard({ course }) {
 
       <CardContent>
         <ul className="space-y-3">
-          {facts.map(({ icon: Icon, label, value }) => (
+          {facts.map(({ icon, label, value }) => (
             <li
               key={label}
               className="flex items-center justify-between gap-3 text-sm"
             >
               <span className="inline-flex items-center gap-2 text-muted-foreground">
-                <Icon aria-hidden="true" className="size-4" />
+                <DynamicIcon aria-hidden="true" name={icon} className="h-4 w-4" />
                 {label}
               </span>
               <span className="font-medium text-foreground">{value}</span>

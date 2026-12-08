@@ -1,6 +1,7 @@
 import { BookOpen, Clock3, Star } from "lucide-react";
 import { Badge } from "@/components/atoms/badge";
 import BreadcrumbNav from "@/components/molecules/BreadcrumbNav";
+import CourseImage from "@/components/molecules/course/CourseImage";
 
 function CourseDetailHero({ course, breadcrumbs = [] }) {
   const totalLessons = course.curriculum?.totalLessons;
@@ -12,17 +13,11 @@ function CourseDetailHero({ course, breadcrumbs = [] }) {
 
       <div className="grid overflow-hidden rounded-2xl border bg-card shadow-sm lg:grid-cols-[minmax(0,1.15fr)_minmax(20rem,0.85fr)]">
         <div className="relative min-h-64 overflow-hidden bg-muted lg:min-h-100">
-          {course.image ? (
-            <img
-              src={course.image}
-              alt={`Course artwork for ${course.title}`}
-              className="absolute inset-0 size-full object-cover aspect-video"
-            />
-          ) : (
-            <div className="absolute inset-0 flex items-center justify-center text-muted-foreground">
-              <BookOpen aria-hidden="true" className="size-16 opacity-50" />
-            </div>
-          )}
+          <CourseImage
+            src={course.image}
+            alt={`Course artwork for ${course.title}`}
+            className="absolute inset-0 size-full object-cover aspect-video"
+          />
           <div className="pointer-events-none absolute inset-0 bg-linear-to-t from-black/25 to-transparent" />
         </div>
         <div className="flex flex-col justify-center gap-5 p-6 sm:p-8 lg:p-10">

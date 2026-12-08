@@ -8,6 +8,7 @@ import {
 } from "../../atoms/card";
 import { useNavigate } from "react-router-dom";
 import { formatPrice } from "@/lib/formatPrice";
+import CourseImage from "./CourseImage";
 
 function CourseCard({
   course = {},
@@ -40,7 +41,7 @@ function CourseCard({
       className="group pt-0 flex flex-col border cursor-pointer shadow-md hover:border-primary hover:shadow-lg gap-3"
     >
       <div className="relative aspect-video w-full overflow-hidden bg-muted">
-        <img
+        <CourseImage
           src={course.image}
           alt={course.alt || course.title}
           className="h-full w-full object-cover transition-transform duration-300 ease-out group-hover:scale-105"

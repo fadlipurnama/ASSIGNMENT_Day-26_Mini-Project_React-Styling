@@ -25,7 +25,6 @@ function CourseDetailError({ isNotFound = false, message, onRetry }) {
         )}
         <Button
           type="button"
-          variant="outline"
           nativeButton={false}
           render={<Link to="/courses" />}
         >

@@ -54,39 +54,10 @@ function CourseListSection({
           </Button>
         </div>
       )}
-
-      <CollectionStatusView
-        items={courses}
-        isLoading={isLoading}
-        isFetching={isFetching}
-        isError={isError}
-        error={error}
-        loadingText="Loading courses..."
-        fetchingText="Updating courses..."
-        errorText="Failed to load courses."
-        emptyText="No courses match your filters."
-        renderSkeleton={() => (
-          <div
-            aria-hidden="true"
-            className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4"
-          >
-            {Array.from({ length: skeletonCount }, (_, index) => (
-              <CourseCardSkeleton key={index} />
-            ))}
-          </div>
-        )}
-        renderItems={(courseItems) => (
-          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            {courseItems.map((course) => (
-              <CourseCard key={course.id} course={course} mode="detail" />
-            ))}
-          </div>
-        )}
-      />
-
+      
       {showPagination && (
-        <Pagination>
-          <PaginationContent>
+        <Pagination className="flex justify-end">
+          <PaginationContent> 
             <PaginationItem>
               <PaginationPrevious
                 href={`?page=${currentPage - 1}`}
@@ -130,6 +101,36 @@ function CourseListSection({
           </PaginationContent>
         </Pagination>
       )}
+
+      <CollectionStatusView
+        items={courses}
+        isLoading={isLoading}
+        isFetching={isFetching}
+        isError={isError}
+        error={error}
+        loadingText="Loading courses..."
+        fetchingText="Updating courses..."
+        errorText="Failed to load courses."
+        emptyText="No courses match your filters."
+        renderSkeleton={() => (
+          <div
+            aria-hidden="true"
+            className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4"
+          >
+            {Array.from({ length: skeletonCount }, (_, index) => (
+              <CourseCardSkeleton key={index} />
+            ))}
+          </div>
+        )}
+        renderItems={(courseItems) => (
+          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            {courseItems.map((course) => (
+              <CourseCard key={course.id} course={course} mode="detail" />
+            ))}
+          </div>
+        )}
+      />
+
     </section>
   );
 }
