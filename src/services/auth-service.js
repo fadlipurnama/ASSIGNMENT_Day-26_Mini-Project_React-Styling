@@ -24,17 +24,15 @@ export async function loginWithEmail(credentials) {
 
 export async function registerWithEmail(account) {
   assertApiBaseUrl();
-  const { data } = await apiClient.post(
-    "/api/auth/sign-up/email",
-    account,
-    { withCredentials: true },
-  );
+  const { data } = await apiClient.post("/api/auth/sign-up/email", account, {
+    withCredentials: true,
+  });
   return data;
 }
 
 export async function fetchCurrentProfile() {
   assertApiBaseUrl();
-  const { data } = await apiClient.get("/api/me");
+  const { data } = await apiClient.get("/api/me", { withCredentials: true });
   return data;
 }
 
@@ -72,13 +70,12 @@ export function getAuthErrorMessage(error, fallbackMessage) {
   return fallbackMessage;
 }
 
-
- apiClient.interceptors.request.use((config) => {
-    const token = localStorage.getItem("auth_token");
-    // console.log('[interceptor] token:', token);
-    // console.log('[interceptor] url:', config.url);
-    if (token) {
-      config.headers["Authorization"] = `Bearer ${token}`;
-    }
-    return config;
-  });
+apiClient.interceptors.request.use((config) => {
+  const token = localStorage.getItem("auth_token");
+  // console.log('[interceptor] token:', token);
+  // console.log('[interceptor] url:', config.url);
+  if (token) {
+    config.headers["Authorization"] = `Bearer ${token}`;
+  }
+  return config;
+});
