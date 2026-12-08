@@ -2,9 +2,9 @@
 Kamu adalah seorang Frontend Engineer & Technical Writer yang terbiasa menyusun dokumentasi `README.md` yang rapi, jelas, dan akurat untuk proyek tugas/assignment React dan UI styling.
 
 # Context
-Saya adalah peserta bootcamp yang sedang menyelesaikan assignment React styling berupa landing page kursus/edukasi (`assignment-26-react`) filenya -> [@/context/Mini Project Full Stack Web Development - Styling React.docx].
+Saya adalah peserta bootcamp yang sedang menyelesaikan assignment React styling berupa landing page kursus/edukasi (`assignment-26-react`) filenya -> [[FWD 13] Deployment Frontend - Assignment Guidance.docx].
 Ringkasan implementasi dan struktur proyek saat ini:
-- Assignment 26 - React-Styling (sesuai yang ada di dokumen diatas).
+- Assignment 35 - React-Styling (sesuai yang ada di dokumen diatas).
 - Name: Muhammad Fadli Purnama_FWD#13.
 - Stack & tooling utama: React, Vite (atau tooling proyek), Tailwind CSS v4, CSS variables di `src/index.css`, serta komponen UI atomik.
 - Arsitektur komponen (Atomic Design)
