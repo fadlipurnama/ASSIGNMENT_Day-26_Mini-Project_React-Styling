@@ -29,12 +29,12 @@ function Footer() {
           <div className="space-y-3 md:col-span-5">
             <Link to="/" className="inline-flex items-center">
               <img
-                src="/assets/images/logo-lightmode.png"
+                src="/assets/images/logo-lightmode.webp"
                 alt="Logo"
                 className="w-32 object-contain dark:hidden"
               />
               <img
-                src="/assets/images/logo-darkmode.png"
+                src="/assets/images/logo-darkmode.webp"
                 alt="Logo"
                 className="hidden w-32 object-contain dark:block"
               />

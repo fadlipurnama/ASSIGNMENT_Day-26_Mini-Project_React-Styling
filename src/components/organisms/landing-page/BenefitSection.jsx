@@ -62,6 +62,10 @@ function BenefitSection() {
                   src="assets/images/benefits.png"
                   alt="Image Benefits"
                   className="size-full object-contain"
+                  loading="lazy"
+                  decoding="async"
+                  width="433"
+                  height="370"
                 />
               </div>
             </div>

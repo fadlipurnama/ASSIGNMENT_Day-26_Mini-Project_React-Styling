@@ -45,6 +45,9 @@ function CourseCard({
           src={course.image}
           alt={course.alt || course.title}
           className="h-full w-full object-cover transition-transform duration-300 ease-out group-hover:scale-105"
+          width={640}
+          height={360}
+          loading="lazy"
         />
 
         <div className="pointer-events-none absolute inset-0 bg-slate-950/0 transition-colors duration-300 group-hover:bg-slate-950/35" />

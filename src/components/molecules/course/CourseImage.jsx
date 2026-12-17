@@ -1,9 +1,8 @@
 import { useState } from "react";
 
-const COURSE_IMAGE_PLACEHOLDER =
-  "/assets/images/dummy-image.webp";
+const COURSE_IMAGE_PLACEHOLDER = "/assets/images/dummy-image.webp";
 
-function CourseImage({ src, alt, className = "" }) {
+function CourseImage({ src, alt, className = "", loading = "eager", width, height }) {
   const [failedSrc, setFailedSrc] = useState("");
   const hasFallback = !src || failedSrc === src;
   const imageSrc = hasFallback ? COURSE_IMAGE_PLACEHOLDER : src;
@@ -20,6 +19,10 @@ function CourseImage({ src, alt, className = "" }) {
       alt={alt}
       className={className}
       onError={handleImageError}
+      loading={loading}
+      decoding="async"
+      width={width}
+      height={height}
     />
   );
 }

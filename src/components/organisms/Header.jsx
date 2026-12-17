@@ -44,12 +44,12 @@ function Header() {
       <div className="flex items-center justify-between gap-4">
         <Link to="/">
           <img
-            src="/assets/images/logo-lightmode.png"
+            src="/assets/images/logo-lightmode.webp"
             alt="Gambar Logo"
             className="w-32 object-contain dark:hidden"
           />
           <img
-            src="/assets/images/logo-darkmode.png"
+            src="/assets/images/logo-darkmode.webp"
             alt="Gambar Logo"
             className="hidden w-32 object-contain dark:block"
           />
